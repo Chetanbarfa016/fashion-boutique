@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg-acc" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f1e7"/>
+      <stop offset="60%" stop-color="#eadfce"/>
+      <stop offset="100%" stop-color="#dac8ae"/>
+    </linearGradient>
+    <linearGradient id="pashmina" x1="120" y1="120" x2="480" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="55%" stop-color="#f3e7d5"/>
+      <stop offset="100%" stop-color="#dfd0b8"/>
+    </linearGradient>
+    <pattern id="herringbone" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 12L12 0L24 12M0 24L12 12L24 24" stroke="#b45309" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg-acc)"/>
+  <!-- Travertine Stone Slab -->
+  <rect x="46" y="46" width="508" height="708" rx="20" fill="#fbf7f0" stroke="#b45309" stroke-opacity="0.22" stroke-width="1.2"/>
+  <!-- Draped Kashmiri Pashmina Stole -->
+  <path d="M120 140C210 118 330 145 430 120L485 510C375 545 250 515 135 550L120 140Z" fill="url(#pashmina)" stroke="#c29b61" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M120 140C210 118 330 145 430 120L485 510C375 545 250 515 135 550L120 140Z" fill="url(#herringbone)"/>
+  <!-- Stole Border & Tassels -->
+  <path d="M135 550C250 515 375 545 485 510" stroke="#9f1239" stroke-opacity="0.65" stroke-width="8"/>
+  <path d="M145 556V590M170 552V586M195 548V582M220 544V578M245 542V576M270 540V574M295 538V572M320 537V571M345 536V570M370 535V569M395 532V566M420 528V562M445 524V558M470 518V552" stroke="#b45309" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <!-- Silk Pocket Square -->
+  <path d="M115 470L245 435L290 585L160 620L115 470Z" fill="#881337" fill-opacity="0.92" stroke="#fde68a" stroke-opacity="0.65" stroke-width="1.5"/>
+  <path d="M135 484L232 458L268 572L171 598L135 484Z" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1"/>
+  <!-- Coiled Cognac Leather Belt & Brass Buckle -->
+  <ellipse cx="385" cy="618" rx="92" ry="52" stroke="#78350f" stroke-width="18" fill="none"/>
+  <ellipse cx="385" cy="618" rx="92" ry="52" stroke="#b45309" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+  <rect x="448" y="592" width="38" height="46" rx="6" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+  <!-- Brushed Brass Cufflinks -->
+  <circle cx="195" cy="668" r="18" fill="#b45309" stroke="#fef3c7" stroke-width="2"/>
+  <circle cx="195" cy="668" r="7" fill="#fef3c7" fill-opacity="0.8"/>
+  <circle cx="248" cy="682" r="18" fill="#b45309" stroke="#fef3c7" stroke-width="2"/>
+  <circle cx="248" cy="682" r="7" fill="#fef3c7" fill-opacity="0.8"/>
+</svg>

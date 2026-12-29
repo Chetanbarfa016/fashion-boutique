@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg-denim" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17253b"/>
+      <stop offset="55%" stop-color="#1e3250"/>
+      <stop offset="100%" stop-color="#0e1726"/>
+    </linearGradient>
+    <pattern id="twill" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#93c5fd" stroke-opacity="0.08" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="linen-cream" x1="160" y1="150" x2="440" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#faf7f2"/>
+      <stop offset="100%" stop-color="#e7dccb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg-denim)"/>
+  <rect width="600" height="800" fill="url(#twill)"/>
+  <!-- Warm Studio Light Beam -->
+  <polygon points="0,0 440,0 600,520 600,800 180,800" fill="#f59e0b" fill-opacity="0.06"/>
+  <!-- Minimalist Khadi-Linen Shirt + Selvedge Denim Overshirt Editorial Composition -->
+  <rect x="76" y="76" width="448" height="648" rx="16" fill="#0f1b2d" fill-opacity="0.55" stroke="#d97706" stroke-opacity="0.3" stroke-width="1.2"/>
+  <!-- Linen Base Garment -->
+  <path d="M225 215L300 185L375 215L415 585H185L225 215Z" fill="url(#linen-cream)"/>
+  <path d="M262 198L300 245L338 198" stroke="#b45309" stroke-opacity="0.4" stroke-width="1.5"/>
+  <!-- Selvedge Indigo Overshirt Panels -->
+  <path d="M190 212L258 192L272 605H142L122 390L155 245L190 212Z" fill="#1d3557" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M410 212L342 192L328 605H458L478 390L445 245L410 212Z" fill="#1d3557" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.4"/>
+  <!-- Copper Contrast Stitch & Selvedge Ticker -->
+  <path d="M260 205V595M340 205V595" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="174" y="310" width="66" height="74" rx="4" fill="#172a46" stroke="#d97706" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="360" y="310" width="66" height="74" rx="4" fill="#172a46" stroke="#d97706" stroke-opacity="0.7" stroke-width="1.2"/>
+  <!-- Brass Rivets -->
+  <circle cx="264" cy="260" r="4" fill="#f59e0b"/>
+  <circle cx="264" cy="340" r="4" fill="#f59e0b"/>
+  <circle cx="264" cy="420" r="4" fill="#f59e0b"/>
+  <circle cx="264" cy="500" r="4" fill="#f59e0b"/>
+  <!-- Red/White Selvedge Edge Accent -->
+  <line x1="274" y1="205" x2="274" y2="600" stroke="#faf7f2" stroke-width="3" stroke-opacity="0.75"/>
+  <line x1="274" y1="205" x2="274" y2="600" stroke="#e11d48" stroke-width="1" stroke-dasharray="6 4"/>
+</svg>

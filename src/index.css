@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+/* Tailwind v4 dark variant synced with <meta name="color-scheme"> and OS preference */
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Playfair Display", "Noto Sans Devanagari", Georgia, serif;
+}
+
+:root {
+  /* Dynamic Brand Theme Colors (updated live from Admin Panel) */
+  --brand-primary: #b45309;
+  --brand-secondary: #9f1239;
+
+  /* Raw Editorial Luxury Palette Tokens */
+  --bg-page-light: #faf7f2;
+  --bg-page-dark: #0b0908;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #151210;
+  --bg-subtle-light: #f3ede3;
+  --bg-subtle-dark: #1d1815;
+  --text-main-light: #1a1614;
+  --text-main-dark: #f5efe6;
+  --text-muted-light: #5c5149;
+  --text-muted-dark: #b8aba0;
+  --border-hairline-light: rgba(26, 22, 20, 0.11);
+  --border-hairline-dark: rgba(245, 239, 230, 0.12);
+  --accent-light: #b45309;
+  --accent-dark: #f59e0b;
+  --accent-rose-light: #9f1239;
+  --accent-rose-dark: #fb7185;
+  --scrollbar-track-light: #f1eae0;
+  --scrollbar-track-dark: #120f0d;
+  --scrollbar-thumb-light: #b8a795;
+  --scrollbar-thumb-dark: #443933;
+  --glass-bg-light: rgba(250, 247, 242, 0.84);
+  --glass-bg-dark: rgba(21, 18, 16, 0.86);
+
+  /* Fallback tokens for browsers without light-dark() */
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --text-main: var(--text-main-light);
+  --text-muted: var(--text-muted-light);
+  --border-hairline: var(--border-hairline-light);
+  --accent-color: var(--accent-light);
+  --accent-rose: var(--accent-rose-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --glass-bg: var(--glass-bg-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --text-main: var(--text-main-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-hairline: var(--border-hairline-dark);
+    --accent-color: var(--accent-dark);
+    --accent-rose: var(--accent-rose-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --glass-bg: var(--glass-bg-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --text-main: light-dark(var(--text-main-light), var(--text-main-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
+    --accent-color: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-rose: light-dark(var(--accent-rose-light), var(--accent-rose-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --glass-bg: light-dark(var(--glass-bg-light), var(--glass-bg-dark));
+  }
+
+  /* Reflect <meta name="color-scheme"> override onto CSS cascade */
+  color-scheme: light dark;
+  accent-color: var(--brand-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    color: var(--text-main);
+    background-color: var(--bg-page);
+  }
+
+  body {
+    color: var(--text-main);
+    background-color: var(--bg-page);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Accessible visually hidden helper (preserves accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment, backdrop & top-layer transitions */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(11, 9, 8, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+dialog.atelier-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+:is(dialog.atelier-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(18px) scale(0.96);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(11, 9, 8, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    @starting-style {
+      background-color: rgba(11, 9, 8, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.atelier-dialog,
+  dialog::backdrop {
+    transition-duration: 0.12s;
+  }
+}
+
+/* Luxury silk diagonal sheen sweep on editorial cards */
+.luxury-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 250, 240, 0.24) 48%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 250, 240, 0.18) 52%,
+    transparent 65%
+  );
+  transform: translateX(-110%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .luxury-sheen::after {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .luxury-sheen::after,
+  .luxury-sheen:hover::after {
+    transform: translateX(110%) skewX(-18deg);
+  }
+}
+
+/* Subtle pulsing halo ring for floating WhatsApp Concierge */
+@keyframes atelier-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.ambient-pulse-ring {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-pulse-ring {
+    animation: atelier-pulse-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+/* Form validation: reveal errors only after user interaction (:user-invalid) */
+.atelier-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.atelier-input:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.atelier-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: light-dark(#fef2f2, rgba(127, 29, 29, 0.22));
+}
+
+.atelier-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #b45309;
+}
+
+.atelier-error-msg {
+  display: none;
+}
+
+.atelier-input:is(:user-invalid, .user-invalid-fallback) + .atelier-error-msg {
+  display: flex;
+}
+
+/* Adaptive editorial glassmorphism */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Subtle linen weave texture overlay */
+.atelier-weave-bg {
+  background-image:
+    linear-gradient(
+      to right,
+      light-dark(rgba(180, 83, 9, 0.035), rgba(245, 158, 11, 0.04)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      light-dark(rgba(180, 83, 9, 0.035), rgba(245, 158, 11, 0.04)) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+/* Editorial luxury shadow ring */
+.editorial-frame-shadow {
+  box-shadow:
+    0 1px 2px light-dark(rgba(26, 22, 20, 0.05), rgba(0, 0, 0, 0.4)),
+    0 24px 54px -24px light-dark(rgba(68, 42, 20, 0.16), rgba(0, 0, 0, 0.72));
+}
+
+/* Dynamic brand utility classes controlled live from Admin Panel */
+.brand-gradient-bg {
+  background-image: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-primary-text {
+  color: var(--brand-primary);
+}
+
+.brand-primary-bg {
+  background-color: var(--brand-primary);
+}
+
+.brand-secondary-bg {
+  background-color: var(--brand-secondary);
+}
+
+/* Infinite editorial marquee ticker */
+@keyframes atelier-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track[data-paused="false"] {
+    animation: atelier-marquee 38s linear infinite;
+  }
+  .marquee-wrapper:hover .marquee-track[data-paused="false"],
+  .marquee-wrapper:focus-within .marquee-track[data-paused="false"] {
+    animation-play-state: paused;
+  }
+}
+
+/* Accessible single-row horizontal tablist edge fade */
+.admin-tablist {
+  scrollbar-width: none;
+}
+.admin-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+/* Forced colors support for high-contrast accessibility */
+@media (forced-colors: active) {
+  .glass-panel,
+  .editorial-frame-shadow {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

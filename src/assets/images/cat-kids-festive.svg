@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg-kids" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fdf6e9"/>
+      <stop offset="55%" stop-color="#f5e6cf"/>
+      <stop offset="100%" stop-color="#e8cfa8"/>
+    </linearGradient>
+    <radialGradient id="glow-kids" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#f5e6cf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brocade" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="3" stroke="#b45309" stroke-opacity="0.12" stroke-width="1"/>
+      <path d="M20 6V12M20 28V34M6 20H12M28 20H34" stroke="#9f1239" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg-kids)"/>
+  <rect width="600" height="800" fill="url(#brocade)"/>
+  <rect width="600" height="800" fill="url(#glow-kids)"/>
+  <!-- Brass Garment Rail -->
+  <line x1="70" y1="150" x2="530" y2="150" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="110" cy="150" r="7" fill="#b45309"/>
+  <circle cx="490" cy="150" r="7" fill="#b45309"/>
+  <!-- Left Mini Silk Kurta Jacket on Wooden Hanger -->
+  <path d="M210 150V172M145 215L210 182L275 215" stroke="#78350f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 214L118 355L156 364L172 282V470H248V282L264 364L302 355L272 214L232 200H188L148 214Z" fill="#b45309" fill-opacity="0.88" stroke="#78350f" stroke-width="1.5"/>
+  <path d="M210 202V320" stroke="#fef3c7" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="210" cy="232" r="3" fill="#fef3c7"/>
+  <circle cx="210" cy="260" r="3" fill="#fef3c7"/>
+  <circle cx="210" cy="288" r="3" fill="#fef3c7"/>
+  <!-- Right Mini Festive Brocade Lehenga Set on Hanger -->
+  <path d="M395 150V172M335 215L395 182L455 215" stroke="#78350f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M352 212H438L448 286H342L352 212Z" fill="#9f1239" fill-opacity="0.9" stroke="#fef3c7" stroke-opacity="0.55" stroke-width="1.2"/>
+  <path d="M342 302C312 425 288 530 278 615C356 635 434 635 512 615C502 530 478 425 448 302H342Z" fill="#be123c" fill-opacity="0.85" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.5"/>
+  <path d="M286 588C358 606 432 606 504 588" stroke="#fde68a" stroke-width="3" stroke-dasharray="8 5"/>
+  <!-- Marigold Garlands Accent -->
+  <circle cx="132" cy="655" r="24" fill="#f59e0b" fill-opacity="0.75"/>
+  <circle cx="172" cy="675" r="20" fill="#d97706" fill-opacity="0.8"/>
+  <circle cx="110" cy="692" r="16" fill="#fbbf24" fill-opacity="0.85"/>
+  <rect x="44" y="44" width="512" height="712" rx="18" stroke="#b45309" stroke-opacity="0.24" stroke-width="1.2"/>
+</svg>
