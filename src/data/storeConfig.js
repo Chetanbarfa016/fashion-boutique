@@ -109,6 +109,9 @@ export const DEFAULT_STORE_SETTINGS = {
     },
     mapLinkUrl: 'https://maps.google.com/?q=C-Scheme+Jaipur+Rajasthan',
     mapEmbedQuery: 'C-Scheme, Jaipur, Rajasthan',
+    mapLatitude: '',
+    mapLongitude: '',
+    mapZoom: 15,
     instagramUrl: 'https://instagram.com',
     facebookUrl: 'https://facebook.com',
     footerDescription: {
@@ -180,4 +183,111 @@ export function buildWhatsAppUrl(whatsappNumber, message) {
   const digits = String(whatsappNumber || '919829045120').replace(/\D/g, '');
   const text = encodeURIComponent(message || 'Hello Noor & Loom Atelier, I would like styling assistance.');
   return `https://wa.me/${digits}?text=${text}`;
+}
+
+export function parseGoogleMapsInput(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return null;
+
+  // Extract src="..." if an <iframe> snippet was pasted
+  let target = value;
+  const srcMatch = value.match(/src=["']([^"']+)["']/i);
+  if (srcMatch?.[1]) {
+    target = srcMatch[1];
+  }
+
+  // Extract @lat,lng(,zoom) pattern from Google Maps URLs
+  const atMatch = target.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?)z)?/);
+  if (atMatch) {
+    return {
+      lat: atMatch[1],
+      lng: atMatch[2],
+      zoom: atMatch[3] ? Math.min(19, Math.max(8, Math.round(Number(atMatch[3])))) : undefined,
+      linkUrl: target.startsWith('http') ? target : `https://maps.google.com/?q=${atMatch[1]},${atMatch[2]}`,
+    };
+  }
+
+  // Extract !3dLAT!4dLNG pattern from Google Maps place URLs
+  const pbMatch = target.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+  if (pbMatch) {
+    return {
+      lat: pbMatch[1],
+      lng: pbMatch[2],
+      linkUrl: target.startsWith('http') ? target : `https://maps.google.com/?q=${pbMatch[1]},${pbMatch[2]}`,
+    };
+  }
+
+  // Extract raw "lat, lng" coordinate input
+  const coordMatch = target.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+  if (coordMatch) {
+    return {
+      lat: coordMatch[1],
+      lng: coordMatch[2],
+      linkUrl: `https://maps.google.com/?q=${coordMatch[1]},${coordMatch[2]}`,
+    };
+  }
+
+  // Extract ?q=... or ?query=... from a Google Maps URL
+  try {
+    if (target.startsWith('http')) {
+      const url = new URL(target);
+      const q = url.searchParams.get('q') || url.searchParams.get('query');
+      if (q) {
+        const qCoords = q.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+        if (qCoords) {
+          return {
+            lat: qCoords[1],
+            lng: qCoords[2],
+            linkUrl: `https://maps.google.com/?q=${qCoords[1]},${qCoords[2]}`,
+          };
+        }
+        return {
+          query: q,
+          linkUrl: `https://maps.google.com/?q=${encodeURIComponent(q)}`,
+        };
+      }
+      const placeMatch = url.pathname.match(/\/maps\/place\/([^/]+)/i);
+      if (placeMatch?.[1]) {
+        const decoded = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+        return {
+          query: decoded,
+          linkUrl: target,
+        };
+      }
+    }
+  } catch {
+    // Ignore malformed URLs and treat as plain search text
+  }
+
+  return {
+    query: target,
+    linkUrl: `https://maps.google.com/?q=${encodeURIComponent(target)}`,
+  };
+}
+
+export function buildMapUrls(contact) {
+  const latStr = String(contact?.mapLatitude ?? '').trim();
+  const lngStr = String(contact?.mapLongitude ?? '').trim();
+  const hasValidCoords =
+    latStr !== '' &&
+    lngStr !== '' &&
+    Number.isFinite(Number(latStr)) &&
+    Number.isFinite(Number(lngStr));
+
+  const zoomNum = Number(contact?.mapZoom);
+  const zoom = Number.isFinite(zoomNum) ? Math.min(19, Math.max(8, Math.round(zoomNum))) : 15;
+
+  const queryTerm = hasValidCoords
+    ? `${latStr},${lngStr}`
+    : String(contact?.mapEmbedQuery || contact?.address?.en || 'C-Scheme, Jaipur, Rajasthan').trim();
+
+  const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
+    queryTerm,
+  )}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+
+  const linkUrl =
+    String(contact?.mapLinkUrl || '').trim() ||
+    `https://maps.google.com/?q=${encodeURIComponent(queryTerm)}`;
+
+  return { embedUrl, linkUrl, queryTerm, hasValidCoords, zoom };
 }

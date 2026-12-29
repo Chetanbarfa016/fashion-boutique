@@ -35,7 +35,7 @@ Accessible via `/admin`, `#/admin`, or `?admin` (hidden from public storefront n
   2. **Brand & Logo:** Edit boutique name, suffix, bilingual subtag, upload custom logo (or URL), and customize Hero & About copy in EN/HI.
   3. **Theme & Colors:** 5 curated luxury color palettes (`Champagne & Rosewood`, `Royal Indigo & Gold`, `Emerald Silk`, `Midnight Noir & Ivory`, `Terracotta & Sand`) plus live primary/secondary color pickers.
   4. **Photos:** Upload and client-side compress (`<canvas>`) or link custom Hero and Atelier photos.
-  5. **Contact & Hours:** Manage WhatsApp number, phone, email, address, opening hours, Google Maps query/link, social links, and footer bio.
+  5. **Contact & Hours (+ Map Location Studio):** Manage WhatsApp number, phone, email, address, opening hours, social links, footer bio, and **Boutique Map Location** (smart Google Maps link/embed parser, 1-click GPS location capture, Latitude/Longitude coordinates, Zoom slider `10–18`, Sync from Address, and Live Map Embed Preview).
   6. **Catalog / Products:** Add, edit, and remove garments; upload photos; set optional price labels; and manage **per-product sizes** with 1-click presets (`S–XL`, `XS–XXL`, `18–40`, `18–28`, `30–40`), individual size toggles, custom size input, and a **Storewide Size Library**.
   7. **Categories & Offers:** Add, edit, or remove boutique departments/categories (bilingual titles, subtitles, tags, photos) and edit the seasonal campaign banner + 3 promo cards.
   8. **Reviews & Backup:** Manage patron testimonials, export full boutique configuration as `.json`, import `.json` backups, or reset to factory defaults.

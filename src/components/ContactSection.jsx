@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/useLanguage';
 import { useSiteSettings } from '../context/useSiteSettings';
 import { CATALOG_CATEGORIES } from '../data/defaultCatalog';
-import { buildWhatsAppUrl } from '../data/storeConfig';
+import { buildMapUrls, buildWhatsAppUrl } from '../data/storeConfig';
 import { UI_STRINGS } from '../i18n/translations';
 
 export function ContactSection() {
@@ -154,9 +154,7 @@ export function ContactSection() {
     }
   };
 
-  const mapEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
-    contact?.mapEmbedQuery || 'C-Scheme, Jaipur, Rajasthan',
-  )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+  const { embedUrl: mapEmbedSrc, linkUrl: mapLinkHref } = buildMapUrls(contact);
 
   return (
     <section
@@ -192,7 +190,7 @@ export function ContactSection() {
                     {t(contact?.address)}
                   </p>
                   <a
-                    href={contact?.mapLinkUrl}
+                    href={mapLinkHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-2 inline-block text-xs font-semibold brand-primary-text hover:underline"
