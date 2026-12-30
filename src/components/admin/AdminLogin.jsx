@@ -3,26 +3,44 @@ import { useState } from 'react';
 import { useLanguage } from '../../context/useLanguage';
 import { useTheme } from '../../context/useTheme';
 import { UI_STRINGS } from '../../i18n/translations';
+import { supabase } from '../../lib/supabaseClient';
 import { BrandLogo } from '../BrandLogo';
-
-const VALID_ID = 'chetanbarfa';
-const VALID_PASS = 'chetan@123';
 
 export function AdminLogin({ onSuccess, onBackToStore }) {
   const { lang, setLang, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
-  const [adminId, setAdminId] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (adminId.trim() === VALID_ID && password === VALID_PASS) {
-      setError('');
-      onSuccess();
-    } else {
-      setError(t(UI_STRINGS.admin.invalidCreds));
+    if (!supabase) {
+      setError('Supabase client is not configured.');
+      return;
+    }
+
+    setError('');
+    setSubmitting(true);
+    try {
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (authError || !data?.session) {
+        setError(authError?.message || t(UI_STRINGS.admin.invalidCreds));
+        setSubmitting(false);
+        return;
+      }
+
+      setSubmitting(false);
+      onSuccess?.(data.session);
+    } catch (err) {
+      setError(err?.message || t(UI_STRINGS.admin.invalidCreds));
+      setSubmitting(false);
     }
   };
 
@@ -101,22 +119,23 @@ export function AdminLogin({ onSuccess, onBackToStore }) {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="flex flex-col gap-1.5">
               <label
-                htmlFor="admin-id"
+                htmlFor="admin-email"
                 className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-700 dark:text-stone-300"
               >
                 {t(UI_STRINGS.admin.adminIdLabel)}
               </label>
               <input
-                id="admin-id"
-                name="username"
-                type="text"
+                id="admin-email"
+                name="email"
+                type="email"
                 required
-                autoComplete="username"
+                autoComplete="email"
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                value={adminId}
-                onChange={(e) => setAdminId(e.target.value)}
+                placeholder={t(UI_STRINGS.admin.adminEmailPlaceholder)}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="atelier-input rounded-xl border border-stone-900/15 dark:border-stone-100/15 bg-[#faf7f2] dark:bg-stone-900/80 px-4 py-2.5 text-sm text-stone-900 dark:text-stone-100"
               />
             </div>
@@ -153,16 +172,17 @@ export function AdminLogin({ onSuccess, onBackToStore }) {
 
             <button
               type="submit"
-              className="w-full mt-2 rounded-full py-3.5 text-sm font-semibold text-white brand-gradient-bg shadow-md hover:shadow-lg transition-all"
+              disabled={submitting}
+              className="w-full mt-2 rounded-full py-3.5 text-sm font-semibold text-white brand-gradient-bg shadow-md hover:shadow-lg transition-all disabled:opacity-60"
             >
-              {t(UI_STRINGS.admin.signInBtn)}
+              {submitting ? t(UI_STRINGS.admin.signingInBtn) : t(UI_STRINGS.admin.signInBtn)}
             </button>
           </form>
         </div>
       </main>
 
       <div className="text-center text-xs text-stone-500 dark:text-stone-500">
-        Noor &amp; Loom Atelier
+        Noor &amp; Loom Atelier • Cloud Sync
       </div>
     </div>
   );

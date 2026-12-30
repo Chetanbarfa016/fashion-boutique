@@ -13,7 +13,7 @@ import {
 import { resolveImage } from '../../data/imageMap';
 import { buildMapUrls, parseGoogleMapsInput } from '../../data/storeConfig';
 import { UI_STRINGS } from '../../i18n/translations';
-import { processImageFile } from '../../utils/imageUtils';
+import { uploadBoutiqueImage } from '../../utils/imageUtils';
 
 export function AdminContactTab() {
   const { settings, updateSettings } = useSiteSettings();
@@ -509,7 +509,7 @@ export function AdminCatalogTab() {
   const handlePhotoUpload = (id) => async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await processImageFile(file, { maxWidth: 900, maxHeight: 1200, quality: 0.82 });
+    const dataUrl = await uploadBoutiqueImage(file, 'catalog', { maxWidth: 900, maxHeight: 1200, quality: 0.82 });
     updateItem(id, { imageUrl: dataUrl });
   };
 

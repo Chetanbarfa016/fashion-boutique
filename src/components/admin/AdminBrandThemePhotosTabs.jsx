@@ -5,7 +5,7 @@ import { useSiteSettings } from '../../context/useSiteSettings';
 import { resolveImage } from '../../data/imageMap';
 import { THEME_PRESETS } from '../../data/storeConfig';
 import { UI_STRINGS } from '../../i18n/translations';
-import { processImageFile } from '../../utils/imageUtils';
+import { uploadBoutiqueImage } from '../../utils/imageUtils';
 
 export function AdminBrandTab() {
   const { settings, updateSettings } = useSiteSettings();
@@ -19,7 +19,7 @@ export function AdminBrandTab() {
     if (!file) return;
     try {
       setUploadError('');
-      const dataUrl = await processImageFile(file, { maxWidth: 420, maxHeight: 420, quality: 0.88 });
+      const dataUrl = await uploadBoutiqueImage(file, 'brand', { maxWidth: 420, maxHeight: 420, quality: 0.88 });
       updateSettings({ brand: { logoUrl: dataUrl } });
     } catch (err) {
       setUploadError(err.message || 'Image upload failed');
@@ -302,7 +302,7 @@ export function AdminPhotosTab() {
     if (!file) return;
     try {
       setError('');
-      const dataUrl = await processImageFile(file, { maxWidth: 1200, maxHeight: 1400, quality: 0.84 });
+      const dataUrl = await uploadBoutiqueImage(file, 'editorial', { maxWidth: 1200, maxHeight: 1400, quality: 0.84 });
       updateSettings({ [section]: { [field]: dataUrl } });
     } catch (err) {
       setError(err.message || 'Could not process image');

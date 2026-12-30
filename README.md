@@ -51,6 +51,7 @@ Accessible via `/admin`, `#/admin`, or `?admin` (hidden from public storefront n
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`) + custom CSS tokens (`light-dark()`) |
 | Animations | Framer Motion 12 + native CSS top-layer & `@starting-style` transitions |
 | Icons | Lucide React |
+| Backend / Cloud Sync | Supabase (PostgreSQL + Auth + Storage + Realtime) |
 | Linting | Oxlint (`oxlint` with React & OXC plugins) |
 
 ---
@@ -103,12 +104,17 @@ fashion-boutique/
 │   │   └── whyChooseUs.js
 │   ├── i18n/
 │   │   └── translations.js               # Complete EN / HI UI dictionary
+│   ├── lib/
+│   │   └── supabaseClient.js             # Supabase client initialization
 │   ├── utils/
 │   │   ├── dialogUtils.js                # Top-layer <dialog> animated close helper
-│   │   └── imageUtils.js                 # Client-side canvas image resize & compression
+│   │   └── imageUtils.js                 # Client-side compression + Supabase Storage upload
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── supabase/
+│   └── schema.sql                        # PostgreSQL tables, RLS policies, Storage & Realtime setup
+├── .env.example
 ├── .oxlintrc.json
 ├── index.html
 ├── package.json
@@ -144,11 +150,15 @@ npm run preview
 
 ---
 
-## Admin Access & Persistence Notes
+## Admin Access & Cloud Database Setup (Supabase)
 
-- **Accessing Admin:** Open `#/admin` or `?admin` in the URL (e.g., `http://localhost:5173/#/admin`). Demo credentials for local preview are configured in [`src/components/admin/AdminLogin.jsx`](src/components/admin/AdminLogin.jsx).
-- **Current Storage Model:** All store settings, catalog updates, categories, reviews, and contact enquiries currently persist in the browser's `localStorage` (`noor_loom_*_v1` keys).
-- **Moving to Production / Multi-Device Sync:** Before deploying for live multi-user store operations, replace `localStorage` in [`SiteSettingsContext.jsx`](src/context/SiteSettingsContext.jsx) with a backend database (e.g., **Supabase**, **Firebase**, or a custom REST/GraphQL API), move photo uploads from base64 data URLs to cloud object storage, and replace client-side login in [`AdminLogin.jsx`](src/components/admin/AdminLogin.jsx) with server-verified authentication.
+- **Accessing Admin:** Open `#/admin` or `?admin` in the URL (e.g., `https://Chetanbarfa016.github.io/fashion-boutique/#/admin`).
+- **Multi-Device Sync:** Storefront settings, catalog garments, categories, testimonials, uploaded photos, and customer enquiries sync via **Supabase** (`store_settings`, `categories`, `catalog_items`, `testimonials`, `enquiries` tables + `boutique-media` Storage bucket + Realtime). `localStorage` acts as an instant offline/initial cache.
+- **One-Time Supabase Setup:**
+  1. Open your Supabase project → **SQL Editor** → paste and run [`supabase/schema.sql`](supabase/schema.sql).
+  2. Go to **Authentication → Users → Add user** and create your Admin email & password (with **Auto Confirm User** enabled).
+  3. (Recommended) In **Authentication → Providers / Sign In**, disable public sign-ups so only your created Admin account can sign in.
+  4. Sign in at `#/admin`, edit anything, and click **Save & Publish Live** — changes immediately appear across all mobile & desktop devices.
 
 ---
 

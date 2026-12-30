@@ -4,7 +4,7 @@ import { useLanguage } from '../../context/useLanguage';
 import { useSiteSettings } from '../../context/useSiteSettings';
 import { resolveImage } from '../../data/imageMap';
 import { UI_STRINGS } from '../../i18n/translations';
-import { processImageFile } from '../../utils/imageUtils';
+import { uploadBoutiqueImage } from '../../utils/imageUtils';
 
 export function AdminCategoriesOffersTab() {
   const { settings, updateSettings, categories, setCategories } = useSiteSettings();
@@ -54,7 +54,7 @@ export function AdminCategoriesOffersTab() {
   const handleCatPhoto = (id) => async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await processImageFile(file, { maxWidth: 900, maxHeight: 1200, quality: 0.82 });
+    const dataUrl = await uploadBoutiqueImage(file, 'categories', { maxWidth: 900, maxHeight: 1200, quality: 0.82 });
     updateCategory(id, { imageUrl: dataUrl });
   };
 

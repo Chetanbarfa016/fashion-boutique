@@ -21,6 +21,7 @@ import { useLanguage } from '../context/useLanguage';
 import { useSiteSettings } from '../context/useSiteSettings';
 import { useTheme } from '../context/useTheme';
 import { UI_STRINGS } from '../i18n/translations';
+import { supabase } from '../lib/supabaseClient';
 import { BrandLogo } from './BrandLogo';
 import { AdminBrandTab, AdminPhotosTab, AdminThemeTab } from './admin/AdminBrandThemePhotosTabs';
 import { AdminCatalogTab, AdminContactTab } from './admin/AdminContactCatalogTabs';
@@ -28,64 +29,86 @@ import { AdminEnquiriesTab } from './admin/AdminEnquiriesTab';
 import { AdminLogin } from './admin/AdminLogin';
 import { AdminCategoriesOffersTab, AdminReviewsBackupTab } from './admin/AdminOffersReviewsTabs';
 
-const AUTH_SESSION_KEY = 'noor_loom_admin_auth_v1';
-
 export function AdminPortal({ onBackToStore }) {
   const {
     unreadEnquiryCount,
     hasUnsavedChanges,
     lastSavedAt,
     saveError,
+    isCloudSyncing,
     saveAllChanges,
   } = useSiteSettings();
   const { lang, setLang, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    try {
-      return window.sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [session, setSession] = useState(null);
+  const [authLoading, setAuthLoading] = useState(Boolean(supabase));
   const [activeTab, setActiveTab] = useState('enquiries');
   const [toast, setToast] = useState(null);
   const tabRefs = useRef([]);
 
   useEffect(() => {
+    if (!supabase) return undefined;
+
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      setSession(data?.session || null);
+      setAuthLoading(false);
+    });
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession || null);
+      setAuthLoading(false);
+    });
+
+    return () => {
+      active = false;
+      sub?.subscription?.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
     if (!toast) return undefined;
-    const timer = window.setTimeout(() => setToast(null), 3500);
+    const timer = window.setTimeout(() => setToast(null), 4200);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  const handleSaveChanges = () => {
-    const res = saveAllChanges();
+  const handleSaveChanges = async () => {
+    const res = await saveAllChanges();
     if (res.ok) {
       setToast({ type: 'success', text: t(UI_STRINGS.admin.savedSuccessToast) });
     } else {
-      setToast({ type: 'error', text: t(UI_STRINGS.admin.savedErrorToast) });
+      setToast({
+        type: 'error',
+        text: res.error
+          ? `${t(UI_STRINGS.admin.savedErrorToast)} (${res.error})`
+          : t(UI_STRINGS.admin.savedErrorToast),
+      });
     }
   };
 
-  const handleLoginSuccess = () => {
-    try {
-      window.sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
-    } catch {
-      // Ignore storage errors
+  const handleLogout = async () => {
+    if (supabase) {
+      await supabase.auth.signOut();
     }
-    setIsAuthenticated(true);
+    setSession(null);
   };
 
-  const handleLogout = () => {
-    try {
-      window.sessionStorage.removeItem(AUTH_SESSION_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    setIsAuthenticated(false);
-  };
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#faf7f2] dark:bg-[#0b0908] text-sm text-stone-500">
+        Loading Atelier Console…
+      </div>
+    );
+  }
 
-  if (!isAuthenticated) {
-    return <AdminLogin onSuccess={handleLoginSuccess} onBackToStore={onBackToStore} />;
+  if (!session) {
+    return (
+      <AdminLogin
+        onSuccess={(nextSession) => setSession(nextSession)}
+        onBackToStore={onBackToStore}
+      />
+    );
   }
 
   const tabs = [
@@ -134,8 +157,8 @@ export function AdminPortal({ onBackToStore }) {
             <BrandLogo compact showSubtag={false} />
             {saveError ? (
               <div className="hidden md:flex items-center gap-1.5 rounded-full bg-red-500/12 px-3 py-1 text-xs font-medium text-red-700 dark:text-red-300">
-                <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t(UI_STRINGS.admin.savedErrorToast)}</span>
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="max-w-xs truncate">{saveError}</span>
               </div>
             ) : hasUnsavedChanges ? (
               <div className="hidden md:flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
@@ -151,18 +174,23 @@ export function AdminPortal({ onBackToStore }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            {/* Prominent Save Changes Button */}
+            {/* Prominent Save & Publish Button */}
             <button
               type="button"
+              disabled={isCloudSyncing}
               onClick={handleSaveChanges}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-sm hover:shadow-md transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-sm hover:shadow-md transition-all disabled:opacity-60 ${
                 hasUnsavedChanges
                   ? 'brand-gradient-bg ring-2 ring-amber-400/50'
                   : 'brand-gradient-bg opacity-95 hover:opacity-100'
               }`}
             >
               <Save className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t(UI_STRINGS.admin.saveChangesBtn)}</span>
+              <span>
+                {isCloudSyncing
+                  ? t(UI_STRINGS.admin.savingChangesBtn)
+                  : t(UI_STRINGS.admin.saveChangesBtn)}
+              </span>
             </button>
 
             {/* Language Toggle */}
@@ -316,11 +344,16 @@ export function AdminPortal({ onBackToStore }) {
               </button>
               <button
                 type="button"
+                disabled={isCloudSyncing}
                 onClick={handleSaveChanges}
-                className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold text-white brand-gradient-bg shadow-md hover:shadow-lg transition-all"
+                className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold text-white brand-gradient-bg shadow-md hover:shadow-lg transition-all disabled:opacity-60"
               >
                 <Save className="h-4 w-4" aria-hidden="true" />
-                <span>{t(UI_STRINGS.admin.saveChangesBtn)}</span>
+                <span>
+                  {isCloudSyncing
+                    ? t(UI_STRINGS.admin.savingChangesBtn)
+                    : t(UI_STRINGS.admin.saveChangesBtn)}
+                </span>
               </button>
             </div>
           </div>
